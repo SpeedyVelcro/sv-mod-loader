@@ -255,7 +255,9 @@ func _on_mod_loader_finished() -> void:
 	# on" checkboxes) so we need to save any changes
 	_user_settings_access.save_file(_user_settings)
 	
-	get_tree().change_scene_to_file(play_scene)
+	(func () -> void:
+		get_tree().change_scene_to_file(play_scene)
+	).call_deferred()
 
 
 # Signal connection
