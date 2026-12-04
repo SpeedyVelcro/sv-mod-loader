@@ -140,8 +140,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          NOTES_FILE=release-notes/$(if [ -f release-notes/${{ github.ref_name }}.md ]; then echo "${{ github.ref_name }}.md"; else echo "latest.md"; fi)
+          # "gh release edit --notes-file" does not interprets hard-wrapping as line breaks, so we need to remove all hard-wrapping from the markdown file.
+          FORMATTED_NOTES_FILE=formatted-notes.md
+          sudo apt-get update
+          sudo apt-get install -y pandoc
+          pandoc ${NOTES_FILE} -f markdown -t markdown --wrap=none -o ${FORMATTED_NOTES_FILE}
           gh release edit \
             "${{ github.ref_name }}" \
             --repo "${{ github.repository }}" \
-            --notes-file release-notes/$(if [ -f release-notes/${{ github.ref_name }}.md ]; then echo "${{ github.ref_name }}.md"; else echo "latest.md"; fi)
+            --notes-file ${FORMATTED_NOTES_FILE}
 
