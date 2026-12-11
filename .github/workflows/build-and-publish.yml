@@ -7,7 +7,10 @@ on:
     types: [published]
 
 env:
-  GODOT_VERSION: "4.7.1-stable"
+  GODOT_VERSION: "4.8"
+  GODOT_STREAM: "stable"
+  GODOT_LINUX_X86_64_SHA_256: "df6cc1aa1dab73ae61bfe9607a4cbcd8e9d8312f1c2792bc7234c2c3bb3b8893"
+  GODOT_EXPORT_TEMPLATES_SHA_256: "b8469c093e25fab3b78c8e3e12474cd962550116ba363eac7bb83adc9c730c78"
 
 permissions:
   contents: write
@@ -22,14 +25,14 @@ jobs:
       - name: Install Godot Engine
         uses: "./.github/actions/install-godot"
         with:
-          version: "4.7.1-stable"
-          sha_256: "c7ff14fd28472c8d4f193043de30278dcf7e5241a1dcf7566b02e27addaa33ba"
+          version: ${{ env.GODOT_VERSION }}-${{ env.GODOT_STREAM }}
+          sha_256: ${{ env.GODOT_LINUX_X86_64_SHA_256 }}
           platform: "linux.x86_64"
       - name: Install Export Templates
         uses: "./.github/actions/install-export-templates"
         with:
-          version: "4.7.1-stable"
-          sha_256: "86409db6200b6f8fd3230989c2d2002851f3dd18acf11d7bdbafddf5a0dd0f72"
+          version: ${{ env.GODOT_VERSION }}-${{ env.GODOT_STREAM }}
+          sha_256: ${{ env.GODOT_EXPORT_TEMPLATES_SHA_256 }}
       - name: Build Example Game
         run: make
       - name: Package Game
@@ -70,8 +73,8 @@ jobs:
       - name: Run gdUnit4 Tests
         uses: MikeSchulze/gdUnit4-action@v1
         with:
-          godot-version: "4.7.1"
-          godot-status: "stable"
+          godot-version: ${{ env.GODOT_VERSION }}
+          godot-status: ${{ env.GODOT_STREAM }}
           paths: |
             res://test
           version: "v6.1.3"

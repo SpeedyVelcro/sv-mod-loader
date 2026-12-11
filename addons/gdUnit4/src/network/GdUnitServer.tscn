@@ -1,10 +1,10 @@
-[gd_scene load_steps=3 format=3 uid="uid://cn5mp3tmi2gb1"]
+[gd_scene format=3 uid="uid://cn5mp3tmi2gb1"]
 
-[ext_resource type="Script" path="res://addons/gdUnit4/src/network/GdUnitServer.gd" id="1"]
-[ext_resource type="Script" path="res://addons/gdUnit4/src/network/GdUnitTcpServer.gd" id="2"]
+[ext_resource type="Script" uid="uid://c6wsl3dc5dxya" path="res://addons/gdUnit4/src/network/GdUnitServer.gd" id="1"]
+[ext_resource type="Script" uid="uid://bea0in881idxl" path="res://addons/gdUnit4/src/network/GdUnitTcpServer.gd" id="2"]
 
-[node name="Control" type="Node"]
+[node name="Control" type="Node" unique_id=192215855]
 script = ExtResource("1")
 
-[node name="TcpServer" type="Node" parent="."]
+[node name="TcpServer" type="Node" parent="." unique_id=2064935584]
 script = ExtResource("2")
